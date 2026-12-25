@@ -19,4 +19,10 @@
          input device of the ALSA jack ("ef59-taiko Headset Jack"), not on
          the h2w switch class of the vendor kernel -->
     <bool name="config_useDevInputEventForAudioJack">true</bool>
+
+    <!-- The fingerprint sensor on the back (FPC1080), behind the
+         fingerprint HAL 2.1: sensor 0, a fingerprint sensor, strong -->
+    <string-array name="config_biometric_sensors" translatable="false">
+        <item>0:2:15</item>
+    </string-array>
 </resources>
