@@ -21,6 +21,11 @@ PRODUCT_PROPERTY_OVERRIDES += \
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/keylayout/Atmel_maXTouch_Touchscreen.kl:$(TARGET_COPY_OUT_VENDOR)/usr/keylayout/Atmel_maXTouch_Touchscreen.kl
 
+# Lights: the backlight, the key backlight of the touch keys and the
+# indicator of the LP5523
+PRODUCT_PACKAGES += \
+    android.hardware.lights-service.ef59
+
 # V-Pen Detection
 PRODUCT_PACKAGES += \
      VPenDetect
