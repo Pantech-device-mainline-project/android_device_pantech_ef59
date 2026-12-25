@@ -1,0 +1,18 @@
+//
+// Copyright (C) 2026 The LineageOS Project
+//
+// SPDX-License-Identifier: Apache-2.0
+//
+
+// The QCDT dt.img the aboot of the EF59 reads, from the one DTB of the EF59
+// only: dtbToolLineage would pack every DTB the kernel builds
+python_binary_host {
+    name: "dtbtool_ef59",
+    main: "dtbtool_ef59.py",
+    srcs: ["dtbtool_ef59.py"],
+    version: {
+        py3: {
+            embedded_launcher: true,
+        },
+    },
+}
