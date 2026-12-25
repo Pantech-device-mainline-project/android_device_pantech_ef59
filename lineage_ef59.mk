@@ -17,7 +17,7 @@
 # Inherit from those products. Most specific first.
 $(call inherit-product, $(SRC_TARGET_DIR)/product/full_base_telephony.mk)
 
-# Inherit from ef65 device
+# Inherit from ef59 device
 $(call inherit-product, device/pantech/ef59/ef59.mk)
 
 # Inherit some common LineageOS stuff.
