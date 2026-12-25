@@ -58,7 +58,7 @@ void vendor_load_properties()
     char device_buf[PROP_VALUE_MAX];
     FILE *fp = NULL;
 
-    fp = fopen("/dev/block/platform/msm_sdcc.1/by-name/phoneinfo", "r");
+    fp = fopen("/dev/block/by-name/phoneinfo", "r");
     if ( fp == NULL )
     {
         return;

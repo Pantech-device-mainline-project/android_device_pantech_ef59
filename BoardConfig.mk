@@ -1,35 +1,32 @@
 #
-# Copyright (C) 2020 The LineageOS Project
+# Copyright (C) 2016 The CyanogenMod Project
+#           (C) 2017-2026 The LineageOS Project
 #
-# Licensed under the Apache License, Version 2.0 (the "License");
-# you may not use this file except in compliance with the License.
-# You may obtain a copy of the License at
+# SPDX-License-Identifier: Apache-2.0
 #
-#      http://www.apache.org/licenses/LICENSE-2.0
-#
-# Unless required by applicable law or agreed to in writing, software
-# distributed under the License is distributed on an "AS IS" BASIS,
-# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-# See the License for the specific language governing permissions and
-# limitations under the License.
+# Pantech VEGA Secret Note (EF59) on the mainline kernel: board configuration.
 #
 
-PLATFORM_PATH := device/pantech/ef59
-# Inherit from msm8974-common
--include device/pantech/msm8974-common/BoardConfigCommon.mk
+DEVICE_PATH := device/pantech/ef59
 
-# Assert
-TARGET_OTA_ASSERT_DEVICE := ef59l,ef59s,ef59k,ef59
-
-# Kernel
-TARGET_KERNEL_CONFIG := LineageOS_ef59_defconfig
-
-# Properties
-TARGET_SYSTEM_PROP += $(PLATFORM_PATH)/system.prop
-
-# Filesystem
-BOARD_USERDATAIMAGE_PARTITION_SIZE := 26534215680
+include device/pantech/msm8974-common/BoardConfigCommon.mk
 
 # Init
 TARGET_INIT_VENDOR_LIB := libinit_ef59
 TARGET_RECOVERY_DEVICE_MODULES := libinit_ef59
+
+# Kernel: the aboot reads a QCDT dt.img of the EF59 DTBs alone
+TARGET_CUSTOM_DTBTOOL := dtbtool_ef59
+TARGET_KERNEL_CONFIG := \
+    qcom_defconfig \
+    pantech-msm8974.config \
+    ef59.config
+
+# OTA
+TARGET_OTA_ASSERT_DEVICE := ef59l,ef59s,ef59k,ef59
+
+# Partitions
+BOARD_USERDATAIMAGE_PARTITION_SIZE := 26534215680
+
+# Properties
+TARGET_SYSTEM_PROP += $(DEVICE_PATH)/system.prop
