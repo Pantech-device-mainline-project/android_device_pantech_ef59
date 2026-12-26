@@ -8,3 +8,17 @@ ro.vendor.vibrator.click_ms=70
 
 # Touch: the V pen, in use as it is out of its slot
 ro.vendor.touch.pen=slot
+
+# Sensors: the daemon takes fewer clients than that of the ef63, and the HAL
+# opens one per sensor, so leave out the gesture sensors nobody uses
+ro.qti.sensors.amd=false
+ro.qti.sensors.cmc=false
+ro.qti.sensors.facing=false
+ro.qti.sensors.gtap=false
+ro.qti.sensors.pam=false
+ro.qti.sensors.pick_up=false
+ro.qti.sensors.rmd=false
+ro.qti.sensors.tap=false
+ro.qti.sensors.tilt=false
+ro.qti.sensors.vmd=false
+ro.qti.sdk.sensors.gestures=false
