@@ -8,6 +8,11 @@ import android.os.IBinder;
 import android.os.UEventObserver;
 import android.util.Log;
 
+import java.io.FileWriter;
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Paths;
+
 import android.os.Build;
 import android.content.Context;
 import android.os.Vibrator;
@@ -22,14 +27,41 @@ public class VPenDetect extends Service {
     private int mVPenMode;
 
     private static final String LOG_TAG = "V-PEN";
-    private static final String PEN_CONNECT = "ON";
-    private static final String PEN_DISCONNECT = "OFF";
+    private static final String PEN_DEVPATH = "DEVPATH=/devices/platform/vpen-detect";
+    private static final String PEN_STATE = "/sys/devices/platform/vpen-detect/state";
+    private static final String TOUCH_MODE = "/sys/bus/i2c/devices/1-004a/touch_mode";
+    private static final String PEN_IN = "IN";
+    private static final String PEN_OUT = "OUT";
     private final Object mLock = new Object();
 
     private static final int LETTER_MODE = 0;
     private static final int DRAW_MODE = 1;
 
-    static native int setTouchMode(int state);
+    private static void setTouchMode(int mode) {
+        try (FileWriter writer = new FileWriter(TOUCH_MODE)) {
+            writer.write(Integer.toString(mode));
+        } catch (IOException e) {
+            Log.e(LOG_TAG, "Cannot set the touch mode " + mode, e);
+        }
+    }
+
+    private void loadSettings() {
+        SharedPreferences sharedPrefs = PreferenceManager.
+                getDefaultSharedPreferences(mContext);
+
+        mVPenEnabled = sharedPrefs.getBoolean(KEY_VPEN_ENABLE, true);
+        mVPenMode = Integer.parseInt(sharedPrefs.getString(KEY_VPEN_MODE,
+                Integer.toString(LETTER_MODE)));
+    }
+
+    // The pen in its slot: the fingers. Out: the pen mode chosen, if enabled.
+    private void applyPenState(boolean in) {
+        loadSettings();
+
+        if (in || !mVPenEnabled) setTouchMode(0x0);
+        else if (mVPenMode == LETTER_MODE) setTouchMode(0x2);
+        else if (mVPenMode == DRAW_MODE) setTouchMode(0x3);
+    }
 
     @Override
     public IBinder onBind(Intent intent) {
@@ -40,7 +72,17 @@ public class VPenDetect extends Service {
     public void onCreate() {
         mContext = this;
 
-        mUEventObserver.startObserving("DEVPATH=/devices/virtual/switch/touch_pen_detection");
+        mUEventObserver.startObserving(PEN_DEVPATH);
+
+        // The pen may already be out
+        synchronized (mLock) {
+            try {
+                String state = new String(Files.readAllBytes(Paths.get(PEN_STATE))).trim();
+                applyPenState("1".equals(state));
+            } catch (IOException e) {
+                Log.e(LOG_TAG, "Cannot read the pen state", e);
+            }
+        }
 
         Log.i(LOG_TAG, "V-Pen Monitor service started");
     }
@@ -59,26 +101,16 @@ public class VPenDetect extends Service {
         @Override
         public void onUEvent(UEvent event) {
             synchronized (mLock) {
-                String switchState = event.get("SWITCH_STATE");
+                String penState = event.get("PEN_STATE");
 
-                SharedPreferences sharedPrefs = PreferenceManager.
-                        getDefaultSharedPreferences(mContext);
-
-                mVPenEnabled = sharedPrefs.getBoolean(
-                        KEY_VPEN_ENABLE, true);
-
-                mVPenMode = Integer.parseInt(sharedPrefs.getString(KEY_VPEN_MODE,
-                        Integer.toString(LETTER_MODE)));
-
-                if (PEN_CONNECT.equals(switchState)) {
+                if (PEN_IN.equals(penState)) {
                     Log.d(LOG_TAG, "CONNECTED");
-                    setTouchMode(0x0);
-                } else if (PEN_DISCONNECT.equals(switchState)) {
+                    applyPenState(true);
+                } else if (PEN_OUT.equals(penState)) {
                     Log.d(LOG_TAG, "DISCONNECTED");
-                    if (mVPenEnabled) {
-                        if (mVPenMode == LETTER_MODE) setTouchMode(0x2);
-                        else if (mVPenMode == DRAW_MODE) setTouchMode(0x3);
-                    }
+                    applyPenState(false);
+                } else {
+                    return;
                 }
 
                 if (mVPenEnabled) {
@@ -94,8 +126,4 @@ public class VPenDetect extends Service {
             }
         }
     };
-
-    static {
-        System.loadLibrary("tm_switch");
-    }
 }
