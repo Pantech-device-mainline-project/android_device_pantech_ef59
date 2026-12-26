@@ -5,3 +5,6 @@
 # Vibrator: the motor spins up slower than that of the ef63; the stock
 # virtual keys vibrated for 70 ms
 ro.vendor.vibrator.click_ms=70
+
+# Touch: the V pen, in use as it is out of its slot
+ro.vendor.touch.pen=slot
