@@ -42,6 +42,10 @@ PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/touch/maxtouch-mode3.cfg:$(TARGET_COPY_OUT_VENDOR)/firmware/maxtouch-mode3.cfg \
     $(LOCAL_PATH)/touch/maxtouch.cfg:$(TARGET_COPY_OUT_VENDOR)/firmware/maxtouch.cfg
 
+# Touch: high sensitivity and the pen modes
+PRODUCT_PACKAGES += \
+    vendor.lineage.touch@1.0-service.pantech
+
 # V-Pen Detection
 PRODUCT_PACKAGES += \
      VPenDetect
