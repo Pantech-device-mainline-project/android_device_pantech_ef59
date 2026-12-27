@@ -27,6 +27,10 @@ PRODUCT_PACKAGES += \
     libmmcamera_imx135 \
     libmmcamera_rohm_eeprom
 
+# Camera: the IMX135 records no 4K
+PRODUCT_COPY_FILES += \
+    device/pantech/msm8974-common/configs/media_profiles_fhd_V1_0.xml:$(TARGET_COPY_OUT_ODM)/etc/media_profiles_V1_0.xml
+
 # Lights: the backlight, the key backlight of the touch keys and the
 # indicator of the LP5523
 PRODUCT_PACKAGES += \
