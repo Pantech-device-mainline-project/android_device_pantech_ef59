@@ -1,31 +1,5 @@
-# Camera
-vendor/lib/libmmcamera_hi256.so
-vendor/lib/libmmcamera_imx134.so
-vendor/lib/libmmcamera_mt9m114.so
-vendor/lib/libmmcamera_ov2720.so
-vendor/lib/libmmcamera_ov5648_oty5f03.so
-vendor/lib/libmmcamera_ov8825.so
-vendor/lib/libmmcamera_ov8865_q8v18a.so
-vendor/lib/libmmcamera_ov9724.so
-vendor/lib/libmmcamera_s5k3l1yx.so
-vendor/lib/libmmcamera_SKUAA_ST_gc0339.so
-vendor/lib/libmmcamera_skuab_shinetech_gc0339.so
-vendor/lib/libmmcamera_SKUAB_ST_s5k4e1.so
-vendor/lib/libmmcamera_skuf_ov5648_p5v23c.so
-vendor/lib/libmmcamera_skuf_ov12830_p12v01c.so
-vendor/lib/libmmcamera_sp1628.so
-vendor/lib/libmmcamera2_c2d_module.so
-
 # Sensors
 bin/sensors.qcom:vendor/bin/sensors.qcom
-lib/libsnsutils.so
 
 #firmware
-etc/firmware/venus.b00:vendor/firmware/venus.b00
-etc/firmware/venus.b01:vendor/firmware/venus.b01
-etc/firmware/venus.b02:vendor/firmware/venus.b02
-etc/firmware/venus.b03:vendor/firmware/venus.b03
-etc/firmware/venus.b04:vendor/firmware/venus.b04
 etc/firmware/venus.mbn:vendor/firmware/venus.mbn
-etc/firmware/venus.mdt:vendor/firmware/venus.mdt
-
