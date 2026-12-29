@@ -22,6 +22,7 @@ cc_library_static {
         "system/core/include",
         "system/core/init"
     ],
+    whole_static_libs: ["libinit_msm8974"],
     shared_libs: [
         "libbase",
     ]

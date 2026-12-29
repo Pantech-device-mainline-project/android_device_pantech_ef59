@@ -34,6 +34,8 @@
 #include <android-base/logging.h>
 #include <android-base/properties.h>
 
+#include <libinit_msm8974.h>
+
 #include "vendor_init.h"
 #include "property_service.h"
 
@@ -57,6 +59,8 @@ void vendor_load_properties()
     int n = 0;
     char device_buf[PROP_VALUE_MAX];
     FILE *fp = NULL;
+
+    set_soc_properties();
 
     fp = fopen("/dev/block/by-name/phoneinfo", "r");
     if ( fp == NULL )
